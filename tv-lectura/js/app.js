@@ -252,6 +252,7 @@
   function mostrar(id, foco) {
     callar();
     if (SON) SON.musica(MUSICA.hasOwnProperty(id) ? MUSICA[id] : 'alegre');
+    if (window.LEO && window.LEO.J) window.LEO.J.alMostrar(id);
     bloqueado = false;
     esperarOK();
     var nueva = $(id);
@@ -335,6 +336,9 @@
 
   function empezar(juego) {
     ronda = { juego: juego, nivel: nivelDe(juego), n: 0, aciertos: 0, marcas: [], usadas: [], total: POR_RONDA };
+    // Modo familia (js/jugadores.js): 6 preguntas por turnos.
+    var J = window.LEO.J;
+    if (J && J.multi()) { ronda.multi = true; ronda.total = 6; J.nueva(); }
     mostrar('juego', $('volver'));
     siguientePregunta();
   }
@@ -358,11 +362,17 @@
     ronda.errores = 0;
     bloqueado = false;
     $('pregunta').innerHTML = '';
+    $('pregunta').className = '';
     $('opciones').innerHTML = '';
     $('opciones').className = '';
     ronda.voz = [];
     ronda.repetir = null;
     PREGUNTAS[ronda.juego](ronda);
+    if (ronda.multi) {   // modo familia: «Le toca al zorro» antes de la pregunta
+      ronda.turno = ronda.n % window.LEO.J.n();
+      window.LEO.J.ponerTurno(ronda.turno);
+      ronda.voz = [window.LEO.J.vozTurno()].concat(ronda.voz);
+    }
     dibujarProgreso();
     var ops = $('opciones').querySelectorAll('.foco');
     enfocar(ops[0] || $('repetir'), true);
@@ -384,6 +394,7 @@
     if (SON) SON.efecto.bien();
     ronda.marcas[ronda.n] = ronda.fallo ? 'medio' : 'ok';
     if (!ronda.fallo) ronda.aciertos++;
+    if (ronda.multi && !ronda.fallo) window.LEO.J.punto(ronda.turno);   // punto a quien acertó a la primera
     ronda.n++;
     dibujarProgreso();
     var r = ronda, n = r.n, hecho = false;
@@ -643,6 +654,9 @@
   function terminarRonda() {
     var r = ronda;
     ronda = null;
+    // Modo familia: podio, sin cambiar niveles ni dar estampas.
+    if (r.multi) { window.LEO.J.terminar(function () { empezar(r.juego); }); return; }
+    $('fin-titulo').textContent = '¡Terminaste!';
     r.aciertos = Math.round(r.aciertos * POR_RONDA / r.total);   // siempre sobre 5 estrellas
     var cont = $('fin-estrellas');
     cont.innerHTML = '';

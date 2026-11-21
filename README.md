@@ -5,7 +5,7 @@ Dos apps Android para escuchar texto mientras se maneja, y un juego para la TV L
 | App | Para qué | Carpeta | APK |
 | --- | --- | --- | --- |
 | **Estudio en audio** | Escuchar documentos PDF o Markdown completos, con índice de apartados y memoria de dónde te quedaste. No necesita permisos especiales. | `lector/` | `lector-release.apk` |
-| **Leo y Juego** (TV LG) | App para niños de kínder: leer (desde las letras hasta cuentos), inglés, números, música y minijuegos con PIN; se juega con el control o con el celular. | `tv-lectura/` | `com.jozmdz.leoyjuego_1.6.0_all.ipk` |
+| **Leo y Juego** (TV LG) | App para niños de kínder: leer (desde las letras hasta cuentos), inglés, números, música y minijuegos con PIN; se juega con el control o con el celular. | `tv-lectura/` | `com.jozmdz.leoyjuego_1.7.0_all.ipk` |
 | **Seleccionar para pronunciar** | Leer en voz alta lo que hay en la pantalla de cualquier app (servicio de accesibilidad). | `app/` | `app-release.apk` |
 
 Cada push compila los dos APK en GitHub Actions (pestaña **Actions → Compilar APK → Artifacts**).
@@ -168,6 +168,7 @@ Los juegos de preguntas tienen rondas de 5; con 4 o más bien a la primera suben
 | **Inglés** | **Words** (oye la palabra en inglés y busca el dibujo: animales, comida, cosas) · **Colors** · **Numbers** (1 al 10). Al acertar oye la palabra en inglés y en español. |
 | **Inglés → Repaso** | Lo que ven en la escuela (kínder 3): **My words** (hospital, firefighter, teacher, fireworks, candles, lanterns…) · **He / She** (niño u hombre = *He*, niña o mujer = *She*; luego «___ is a doctor.») · **Places** (*Where are you? We're at the library / playground / beach…*) · **There's a** (*There's a candle* / *There are three lanterns*) · **ow ea ee** (completar c-**ow**, l-**ea**-f, s-**ee**-d y elegir la bien escrita: *leaf* o *leef*) · **Recycle** (¿*plastic*, *glass* o *metal*?). Si se equivoca en He/She o There's a, la voz le vuelve a explicar la regla en español. |
 | **Números** | **Cuenta** (¿cuántos hay?) · **Números** (oye el número y lo busca, hasta 20) · **Sumas** (con dibujos y luego solo números) · **Más o menos** · **Restas** (los que se van aparecen tachados; luego solo números) · **¿Qué número falta?** (4, 5, _, 7; hasta 20, de 2 en 2 y hacia atrás) · **Formas** (círculo, cuadrado, triángulo… y en el nivel 3 ¿cuántos lados tiene?) · **¿Qué sigue?** (series AB, AAB, ABC con dibujos) · **¿Cuál se fue?** (memoria: ve 3 a 5 dibujos, uno desaparece) |
+| **Pensar** 💡 | **Memorama** (6, 8, 12 o 16 parejas; de dibujos, de letras —A con a—, de números —3 con tres cosas— o de inglés —dibujo con su palabra) · **Sopa de letras** (palabras escondidas: se elige la primera letra y la última; 5×5 en renglones, luego 6×6 y 7×7 también en columnas y solo con dibujos) · **Laberinto** (llevar al ratón al queso con las flechas) · **Sudoku** de dibujos (3×3 y 4×4: en cada fila y columna, uno de cada uno) · **¿Cuál no va?** (animales, comida, cosas; en el nivel 3 letras y números) · **Sombras** (¿de quién es esta sombra?) |
 | **Música** | **Batería** (6 tambores) · **Teclado** (do-re-mi, con la canción *Estrellita* guiada) · **Guitarra** (6 acordes). Se toca con OK, con los números 1-8 del control o desde el celular. |
 | **Juegos** 🔒 | **Salta** (el caballito brinca nopales y piedras, estilo circo) · **Atrapa** (la canasta atrapa fruta) · **Memoria** (parejas). Piden el **PIN** y cuánto tiempo (5, 10, 15 o 30 min); al acabarse el tiempo regresan solos al inicio. |
 
@@ -178,6 +179,13 @@ Los juegos de preguntas tienen rondas de 5; con 4 o más bien a la primera suben
   y 3 por cada cuento leído. En *Mi mundo* (botón con el pico, en el inicio) elige un bloque de abajo y
   con OK lo pone en un mundo de 10 × 6; si ya hay uno, lo quita y regresa a su inventario. Desde el
   celular se toca el cuadro directamente. Todo queda guardado en la TV.
+- **Modo familia (de 1 a 3 jugadores)**: en el inicio, *Jugadores* elige cuántos juegan y el animalito
+  de cada quien (zorro, oso, sapo, gato, unicornio o pulpo). Con 2 o 3, todos los juegos de preguntas
+  son por turnos (6 preguntas; la voz dice «Le toca al zorro»; punto al que contesta bien a la primera)
+  y al final se ve el podio. En Memorama y Sopa de letras, quien encuentra una pareja o una palabra
+  suma y sigue; si falla, le toca al siguiente. Se puede pasar el control o jugar desde varios
+  celulares a la vez (cualquiera juega por quien tiene el turno). En modo familia no cambian los
+  niveles ni se ganan estampas.
 - **Si se equivoca**: a la segunda, la respuesta correcta brilla para que aprenda cuál era. Si dos
   rondas seguidas le salen con menos de 2 estrellas, el juego baja un nivel (y sube solo otra vez
   con 4 o más estrellas).
@@ -233,7 +241,7 @@ crea el instalador `.ipk` y publica la app como página web en GitHub Pages.
    la app Developer Mode.
 5. Descarga el instalador: en GitHub → **Actions** → la última ejecución verde de
    **App para TV LG** → abajo, en **Artifacts**, **leo-y-juego-ipk** (llega en un .zip; descomprímelo).
-6. Instala: `ares-install --device tv com.jozmdz.leoyjuego_1.6.0_all.ipk`.
+6. Instala: `ares-install --device tv com.jozmdz.leoyjuego_1.7.0_all.ipk`.
    Aparece **Leo y Juego** en la barra de apps de la TV.
 7. El modo desarrollador dura **50 horas**: abre la app *Developer Mode* de vez en cuando y pulsa
    **Extend** (si caduca, la app se borra y hay que repetir el paso 6).

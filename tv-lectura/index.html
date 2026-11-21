@@ -14,7 +14,7 @@
   <!-- Inicio -->
   <section id="inicio" class="pantalla">
     <h1 class="titulo">Leo y Juego</h1>
-    <div class="menu chico">
+    <div class="menu chico siete">
       <button class="foco tarjeta" data-cat="leer" data-color="#ffcdd2" style="background:#ffcdd2">
         <span class="t-icono" style="color:#c62828">Aa</span><span class="t-nombre">Leer</span>
       </button>
@@ -30,12 +30,16 @@
       <button class="foco tarjeta" data-cat="musica" data-color="#ffe0b2" style="background:#ffe0b2">
         <span class="t-icono"><img class="t-img" src="img/_musica.svg" alt=""></span><span class="t-nombre">Música</span>
       </button>
+      <button class="foco tarjeta" data-cat="pensar" data-color="#c5cae9" style="background:#c5cae9">
+        <span class="t-icono"><img class="t-img" src="img/foco.svg" alt=""></span><span class="t-nombre">Pensar</span>
+      </button>
       <button class="foco tarjeta" data-cat="mini" data-color="#e1bee7" style="background:#e1bee7">
         <span class="t-icono"><img class="t-img" src="img/_control.svg" alt=""></span><span class="t-nombre">Juegos</span>
         <img class="t-candado" src="img/_candado.svg" alt="">
       </button>
     </div>
     <div class="abajo">
+      <button class="foco boton-chico" id="ir-jugadores"></button>
       <button class="foco boton-chico" id="ir-mundo"><img class="ico" src="img/b_pico.svg" alt=""> Mi mundo</button>
       <button class="foco boton-chico" id="ir-album"><img class="ico" src="img/_estrella.svg" alt=""> Mis estampas <b id="cuenta-estampas"></b></button>
       <button class="foco boton-chico" id="ir-papas"><img class="ico" src="img/_engrane.svg" alt=""> Papás</button>
@@ -126,6 +130,8 @@
 <script src="js/musica.js"></script>
 <script src="js/mini.js"></script>
 <script src="js/mundo.js"></script>
+<script src="js/jugadores.js"></script>
+<script src="js/pensar.js"></script>
 <script src="js/qrcode.js"></script>
 <script src="js/peerjs.min.js"></script>
 <script src="js/conexion.js"></script>

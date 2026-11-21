@@ -105,6 +105,19 @@ FRASES = {
     "minuscula": "Busca la minúscula de la",
     "mayuscula": "Busca la mayúscula de la",
     "son": "son",
+    "jugadores": "¿Cuántos van a jugar?",
+    "empate": "¡Empate! Todos jugaron muy bien.",
+    "memorama": "Encuentra las parejas.",
+    "sopa": "Busca las palabras escondidas. Elige la primera letra y luego la última.",
+    "laberinto": "Lleva al ratón hasta el queso.",
+    "sudoku": "En cada fila y en cada columna va un dibujo de cada uno. ¿Cuál falta?",
+    "noval": "¿Cuál no va con los demás?",
+    "noson_a": "Los demás son animales.",
+    "noson_c": "Los demás son comida.",
+    "noson_o": "Los demás son cosas.",
+    "noson_letras": "Los demás son letras.",
+    "noson_numeros": "Los demás son números.",
+    "sombra": "¿De quién es esta sombra?",
 }
 
 # Palabras para el juego «Frases»: palabra -> (género, plural, tipo)
@@ -447,6 +460,9 @@ def main():
     ingles.update(textos_repaso())
     for k, t in FRASES_REPASO.items():
         textos["f_" + k] = t
+    for animal in ("zorro", "oso", "sapo", "gato", "unicornio", "pulpo"):   # modo familia
+        textos["f_turno_" + animal] = "Le toca al %s." % animal
+        textos["f_gano_" + animal] = "¡Ganó el %s!" % animal
     for k, (nombre, art) in FORMAS.items():
         textos["fo_" + k] = nombre + "."
         textos["f_forma_" + k] = "¿Dónde está %s %s?" % (art, nombre)
