@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Los mismos colores que la versión web -->
+    <color name="fondo">#F5F5F3</color>
+    <color name="tarjeta">#E9E8E3</color>
+    <color name="texto">#222222</color>
+    <color name="texto_suave">#666666</color>
+    <color name="boton">#FFFFFF</color>
+    <color name="boton_borde">#999999</color>
+    <color name="boton_on">#FCEBEB</color>
+    <color name="rojo">#A32D2D</color>
+    <color name="nivel">#378ADD</color>
+    <color name="barra">#FFFFFF</color>
+    <color name="barra_borde">#CCCCCC</color>
+    <color name="icono">#222222</color>
+    <color name="rojo_icono">#C62828</color>
+</resources>

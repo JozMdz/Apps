@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="fondo">#1B1B1A</color>
+    <color name="tarjeta">#2A2A28</color>
+    <color name="texto">#F0F0EE</color>
+    <color name="texto_suave">#A8A8A4</color>
+    <color name="boton">#3A3A37</color>
+    <color name="boton_borde">#77776F</color>
+    <color name="boton_on">#4A2424</color>
+    <color name="rojo">#FF8A80</color>
+    <color name="nivel">#64A8F0</color>
+    <color name="barra">#3A3A37</color>
+    <color name="barra_borde">#55554F</color>
+    <color name="icono">#F0F0EE</color>
+</resources>

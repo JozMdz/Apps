@@ -7,8 +7,35 @@ Dos apps Android para escuchar texto mientras se maneja, y un juego para la TV L
 | **Estudio en audio** | Escuchar documentos PDF o Markdown completos, con índice de apartados y memoria de dónde te quedaste. No necesita permisos especiales. | `lector/` | `lector-release.apk` |
 | **Leo y Juego** (TV LG) | App para niños de kínder: leer (desde las letras hasta cuentos), inglés, números, música y minijuegos con PIN; se juega con el control o con el celular. | `tv-lectura/` | `com.jozmdz.leoyjuego_1.7.0_all.ipk` |
 | **Seleccionar para pronunciar** | Leer en voz alta lo que hay en la pantalla de cualquier app (servicio de accesibilidad). | `app/` | `app-release.apk` |
+| **Micrófono para bocina** | Hablar por el micrófono del teléfono y que se oiga por la bocina (la del teléfono o una Bluetooth), con volumen y eco. | `microfono/` | `microfono-release.apk` |
 
-Cada push compila los dos APK en GitHub Actions (pestaña **Actions → Compilar APK → Artifacts**).
+Cada push compila los APK en GitHub Actions (pestaña **Actions → Compilar APK → Artifacts**).
+
+---
+
+# Micrófono para bocina
+
+Convierte el teléfono en un micrófono: lo que dices sale por la bocina, al instante. Es la versión
+app de la página web original (mismo botón, barra de nivel, volumen y eco), con ventajas de app:
+
+- **Botón grande** para encender y apagar; la **barra** muestra qué tan fuerte llega tu voz.
+- **Volumen** de 0 a 300 % y **eco** de 0 a 60 % (retardo de 0.22 s que se va apagando). Los dos
+  deslizadores recuerdan dónde se quedaron.
+- **Sigue funcionando con la pantalla apagada** o en otra app: queda un aviso con el botón *Apagar*.
+- **Sale por la bocina Bluetooth** si hay una conectada (si no, por la del teléfono).
+- **Sin saturar**: un compresor y un límite evitan que truene la bocina con mucho volumen o eco.
+- Usa la supresión de ruido, la cancelación de eco y el control de nivel del teléfono cuando los tiene.
+- Poco retraso: lee y reproduce en bloques de ~5 ms. Las bocinas Bluetooth siempre agregan un
+  pequeño retraso propio.
+
+**Consejo**: pon la bocina lejos del teléfono. Si el micrófono oye a la bocina se escucha un chillido
+(acople); baja el volumen o aléjate.
+
+Permisos: micrófono (obligatorio) y notificaciones (para el aviso con *Apagar*; sin él funciona igual).
+
+Pruebas: `./gradlew :microfono:testDebugUnitTest` revisa el sonido (volumen, eco a 0.22 s, que el
+compresor nunca sature) y la pantalla (deslizadores, permiso, encender el servicio, estado y nivel);
+deja capturas en `microfono/build/capturas/`.
 
 ---
 

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Micrófono para bocina</string>
+    <string name="apagado">Micrófono apagado</string>
+    <string name="encendido">Micrófono encendido</string>
+    <string name="toca">Toca el botón para hablar</string>
+    <string name="habla">Habla: tu voz sale por la bocina</string>
+    <string name="volumen">Volumen</string>
+    <string name="eco">Eco</string>
+    <string name="porcentaje">%1$d%%</string>
+    <string name="activar_microfono">Activar micrófono</string>
+    <string name="apagar_microfono">Apagar micrófono</string>
+    <string name="sin_permiso">No se pudo acceder al micrófono. Permite el acceso en Ajustes → Apps → Micrófono para bocina → Permisos, y vuelve a intentar.</string>
+    <string name="error_microfono">No se pudo abrir el micrófono. Si otra app lo está usando (una llamada, una grabadora), ciérrala y vuelve a intentar.</string>
+    <string name="error_bocina">No se pudo abrir la bocina. Vuelve a intentar.</string>
+    <string name="consejo">Conecta una bocina Bluetooth y ponla lejos del teléfono: si el micrófono oye a la bocina, se escucha un chillido (acople). Si pasa, baja el volumen o aléjate. Con la bocina Bluetooth siempre hay un pequeño retraso.</string>
+    <string name="canal">Micrófono encendido</string>
+    <string name="aviso_titulo">Micrófono encendido</string>
+    <string name="aviso_texto">Tu voz sale por la bocina. Toca para ajustar el volumen.</string>
+    <string name="apagar">Apagar</string>
+</resources>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Botón redondo: blanco apagado, rojo claro con borde rojo encendido (isActivated). -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android" android:color="#22000000">
+    <item>
+        <selector>
+            <item android:state_activated="true">
+                <shape android:shape="oval">
+                    <solid android:color="@color/boton_on" />
+                    <stroke android:width="2dp" android:color="@color/rojo" />
+                </shape>
+            </item>
+            <item>
+                <shape android:shape="oval">
+                    <solid android:color="@color/boton" />
+                    <stroke android:width="1dp" android:color="@color/boton_borde" />
+                </shape>
+            </item>
+        </selector>
+    </item>
+</ripple>

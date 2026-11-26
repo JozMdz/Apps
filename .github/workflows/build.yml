@@ -20,10 +20,13 @@ jobs:
 
       # ubuntu-latest ya incluye el SDK de Android (ANDROID_HOME).
       - name: Compilar
-        run: ./gradlew --no-daemon :app:assembleRelease :lector:assembleRelease
+        run: ./gradlew --no-daemon :app:assembleRelease :lector:assembleRelease :microfono:assembleRelease
 
       - name: Pruebas de Estudio en audio
         run: ./gradlew --no-daemon :lector:testDebugUnitTest
+
+      - name: Pruebas de Micrófono para bocina
+        run: ./gradlew --no-daemon :microfono:testDebugUnitTest
 
       - uses: actions/upload-artifact@v4
         with:
@@ -31,3 +34,4 @@ jobs:
           path: |
             lector/build/outputs/apk/release/lector-release.apk
             app/build/outputs/apk/release/app-release.apk
+            microfono/build/outputs/apk/release/microfono-release.apk
