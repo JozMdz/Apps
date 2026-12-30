@@ -53,6 +53,10 @@ ICONOS = {"musica": "🎵", "bateria": "🥁", "teclado": "🎹", "guitarra": "�
 
 # Dibujos que no son palabras del juego (personajes y cosas de los cuentos).
 DIBUJOS_EXTRA = {"nino": "👦", "mama": "👩", "mar": "🌊"}
+# Cosas para decorar «Mi mundo» que no están en otras listas: se guardan como img/m_<clave>.svg
+DIBUJOS_MUNDO = {"puerta": "🚪", "silla": "🪑", "tele": "📺", "cuadro": "🖼️", "osito": "🧸",
+                 "escalera": "🪜", "hongo": "🍄", "fuego": "🔥", "tienda": "⛺", "arcoiris": "🌈",
+                 "avion": "✈️", "cofre": "🧰", "planta": "🪴", "auto": "🚗"}
 
 FRASES = {
     "hola": "¡Hola! Vamos a jugar a leer. Elige un juego.",
@@ -91,7 +95,12 @@ FRASES = {
     "cuentos": "Lee el cuento. Si no sabes una palabra, tócala y la escuchas.",
     "leido": "¡Leíste todo el cuento!",
     "bloques": "¡Ganaste bloques para tu mundo!",
-    "mundo": "Este es tu mundo. Elige un bloque de abajo y ponlo donde quieras. Si tocas uno que ya está, lo quitas.",
+    "mundo": "Este es tu mundo. Es muy grande: recórrelo con las flechas. Elige un bloque o una cosa de abajo y ponlo donde quieras.",
+    "mundos": "Estos son tus mundos. Elige uno o crea uno nuevo.",
+    "limpiar": "¿Quieres borrar todo tu mundo? Pulsa otra vez para confirmar.",
+    "limpio": "¡Listo! Tu mundo está limpio para diseñar de nuevo.",
+    "rellenar": "Elige un espacio vacío y se llena con el bloque.",
+    "borrarmundo": "¿Borrar este mundo? Pulsa otra vez para confirmar.",
     "sinbloques": "Ya no tienes de esos bloques. Elige otro, o juega para ganar más.",
     "lados": "¿Cuántos lados tiene?",
     "quesigue": "¿Qué sigue?",
@@ -422,6 +431,8 @@ def main():
         shutil.copyfile(ruta, os.path.join(img, w["k"] + ".svg"))
     for k, emoji in DIBUJOS_EXTRA.items():
         shutil.copyfile(svg_de_emoji(emoji, a.twemoji), os.path.join(img, k + ".svg"))
+    for k, emoji in DIBUJOS_MUNDO.items():
+        shutil.copyfile(svg_de_emoji(emoji, a.twemoji), os.path.join(img, "m_" + k + ".svg"))
     for k, emoji in DIBUJOS_INGLES.items():
         shutil.copyfile(svg_de_emoji(emoji, a.twemoji), os.path.join(img, "i_" + k + ".svg"))
     # Íconos de los botones (como imagen: algunas TVs no tienen fuente de emojis)

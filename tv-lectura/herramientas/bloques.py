@@ -158,13 +158,66 @@ def calabaza(azar):
     return p
 
 
+def hielo(azar):
+    p = ruido(azar, ["#a8dcf5", "#9ad3f0", "#b8e6fa"], [4, 3, 2])
+    for k in range(2, 14, 4):   # grietas claras en diagonal
+        for d in range(4):
+            if k + d < N:
+                p[k + d][(k + d * 2) % N] = "#e8f8ff"
+    return p
+
+
+def lava(azar):
+    p = ruido(azar, ["#e8560c", "#f2741a", "#d9480a"], [4, 3, 2])
+    for _ in range(9):   # burbujas amarillas
+        x, y = azar.randrange(N), azar.randrange(N)
+        p[y][x] = "#ffd23f"
+        if x + 1 < N:
+            p[y][x + 1] = "#ffb12a"
+    return p
+
+
+def obsidiana(azar):
+    p = ruido(azar, ["#1f1a2b", "#2a2340", "#171320"], [4, 3, 2])
+    for _ in range(6):
+        p[azar.randrange(N)][azar.randrange(N)] = "#5b3f8c"
+    return p
+
+
+def muro(azar):
+    """Ladrillos de piedra: bloques grises grandes con juntas oscuras."""
+    p = []
+    for y in range(N):
+        fila = []
+        for x in range(N):
+            junta = y % 8 == 7 or (x + (8 if (y // 8) % 2 else 0)) % 16 == 15 or x % 8 == 7 and (y // 8) % 2 == 0
+            fila.append("#5d5d5d" if junta else azar.choices(["#9a9a9a", "#8a8a8a", "#a6a6a6"], [4, 3, 2])[0])
+        p.append(fila)
+    return p
+
+
+def color(base):
+    """Bloque de un color con textura suave (para diseñar con colores)."""
+    r, g, b = (int(base[i:i + 2], 16) for i in (1, 3, 5))
+    def tono(f):
+        return "#%02x%02x%02x" % tuple(max(0, min(255, int(v * f))) for v in (r, g, b))
+    def pintar(azar):
+        return ruido(azar, [base, tono(0.92), tono(1.08)], [5, 2, 2])
+    return pintar
+
+
+COLORES = {"rojo": "#d63a3a", "naranja": "#f08a24", "amarillo": "#f2cf2e", "verde": "#4caf50",
+           "azul": "#2f6fd6", "morado": "#8e44ad", "rosa": "#f07ab0", "negro": "#2b2b2b"}
+
 BLOQUES = {
     "pasto": pasto, "tierra": tierra, "piedra": piedra, "tablas": tablas, "tronco": tronco,
     "hojas": hojas, "arena": arena, "agua": agua, "vidrio": vidrio, "ladrillo": ladrillo,
     "oro": metal(["#f5c518", "#e8b40e", "#ffd84d"], "#fff3b0", "#b8860b"),
     "gema": metal(["#3fd0d4", "#2fb9be", "#6fe6e8"], "#e0ffff", "#1b8a8e"),
     "nieve": nieve, "calabaza": calabaza,
+    "hielo": hielo, "lava": lava, "obsidiana": obsidiana, "muro": muro,
 }
+BLOQUES.update({k: color(v) for k, v in COLORES.items()})
 
 # Pico (para el botón «Mi mundo»): . = nada, M = mango, P = punta, B = brillo, O = orilla
 PICO = """

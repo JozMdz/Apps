@@ -5,7 +5,7 @@ Dos apps Android para escuchar texto mientras se maneja, y un juego para la TV L
 | App | Para qué | Carpeta | APK |
 | --- | --- | --- | --- |
 | **Estudio en audio** | Escuchar documentos PDF o Markdown completos, con índice de apartados y memoria de dónde te quedaste. No necesita permisos especiales. | `lector/` | `lector-release.apk` |
-| **Leo y Juego** (TV LG) | App para niños de kínder: leer (desde las letras hasta cuentos), inglés, números, música y minijuegos con PIN; se juega con el control o con el celular. | `tv-lectura/` | `com.jozmdz.leoyjuego_1.7.0_all.ipk` |
+| **Leo y Juego** (TV LG) | App para niños de kínder: leer (desde las letras hasta cuentos), inglés, números, música y minijuegos con PIN; se juega con el control o con el celular. | `tv-lectura/` | `com.jozmdz.leoyjuego_1.8.0_all.ipk` |
 | **Seleccionar para pronunciar** | Leer en voz alta lo que hay en la pantalla de cualquier app (servicio de accesibilidad). | `app/` | `app-release.apk` |
 
 Cada push compila los dos APK en GitHub Actions (pestaña **Actions → Compilar APK → Artifacts**).
@@ -176,9 +176,18 @@ Los juegos de preguntas tienen rondas de 5; con 4 o más bien a la primera suben
   botones con forma de bloque y música de videojuego). Los bloques son dibujos propios
   (`herramientas/bloques.py`). En *Papás → Tema* se puede volver al tema clásico.
 - **Mi mundo**: al terminar cada ronda gana un bloque por estrella (oro y gema solo con 5 estrellas)
-  y 3 por cada cuento leído. En *Mi mundo* (botón con el pico, en el inicio) elige un bloque de abajo y
-  con OK lo pone en un mundo de 10 × 6; si ya hay uno, lo quita y regresa a su inventario. Desde el
-  celular se toca el cuadro directamente. Todo queda guardado en la TV.
+  y 3 por cada cuento leído. En *Mi mundo* (botón con el pico, en el inicio):
+  - Cada mundo mide **36 × 14** y se ve una parte de 12 × 6: con las flechas del control (al llegar a
+    la orilla) o con ◀ ▲ ▼ ▶ se recorre; el **mapa chico** muestra el mundo entero.
+  - **Pestañas**: *Naturaleza* y *Construir* (26 bloques que se ganan jugando, entre ellos 8 colores,
+    hielo, lava, piedra negra y muro) y *Casa*, *Jardín*, *Cielo* y *Animales* (puertas, ventanas,
+    camas, árboles, flores, sol, luna, arcoíris, vacas, perros, dinosaurios… sin límite).
+  - **Herramientas**: *Poner y quitar* (lo que quita regresa al inventario), *Rellenar* (llena un
+    espacio vacío con el bloque), *Deshacer*, *Limpiar todo* (pide confirmación; los bloques regresan y
+    también se puede deshacer), *Noche/Día* y *Mundos*.
+  - **Hasta 6 mundos**, de pradera, desierto, nieve o cielo (vacío); se pueden borrar.
+  - Desde el celular se ve la vista del mundo y se toca el cuadro directamente. Todo queda guardado en
+    la TV (el mundo de la versión anterior se pasó entero al *Mundo 1*).
 - **Modo familia (de 1 a 3 jugadores)**: en el inicio, *Jugadores* elige cuántos juegan y el animalito
   de cada quien (zorro, oso, sapo, gato, unicornio o pulpo). Con 2 o 3, todos los juegos de preguntas
   son por turnos (6 preguntas; la voz dice «Le toca al zorro»; punto al que contesta bien a la primera)
@@ -241,7 +250,7 @@ crea el instalador `.ipk` y publica la app como página web en GitHub Pages.
    la app Developer Mode.
 5. Descarga el instalador: en GitHub → **Actions** → la última ejecución verde de
    **App para TV LG** → abajo, en **Artifacts**, **leo-y-juego-ipk** (llega en un .zip; descomprímelo).
-6. Instala: `ares-install --device tv com.jozmdz.leoyjuego_1.7.0_all.ipk`.
+6. Instala: `ares-install --device tv com.jozmdz.leoyjuego_1.8.0_all.ipk`.
    Aparece **Leo y Juego** en la barra de apps de la TV.
 7. El modo desarrollador dura **50 horas**: abre la app *Developer Mode* de vez en cuando y pulsa
    **Extend** (si caduca, la app se borra y hay que repetir el paso 6).

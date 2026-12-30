@@ -396,8 +396,8 @@ button { font-family: inherit; color: inherit; border: 0; cursor: pointer; outli
 .acordes > .pad { width: 440px; margin: 20px; }
 .mesa { width: 1100px; }
 .mesa > * { margin: 12px; }
-.mundo-rejilla { width: 1240px; height: 744px; justify-content: flex-start; }
-.celda { width: 124px; height: 124px; }
+.mundo-rejilla { width: 1248px; height: 624px; justify-content: flex-start; }
+.celda { width: 104px; height: 104px; }
 .pin-teclado { width: 720px; }
 .pin-teclado > * { width: 220px; margin: 9px; }
 .letras-teclado { width: 1500px; }

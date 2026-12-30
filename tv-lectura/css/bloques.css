@@ -76,30 +76,73 @@
 .premio-bloques b { font-size: 90px; color: #fff; margin-left: 24px; text-shadow: 5px 5px 0 #1e1e1e; font-family: "Pixelify Sans", "Andika", sans-serif; }
 
 /* ---------- Mi mundo ---------- */
+.mundo-fila { display: flex; align-items: flex-start; margin-top: 4px; }
 .mundo-rejilla {
-  display: grid; grid-template-columns: repeat(10, 124px); grid-template-rows: repeat(6, 124px);
-  background: linear-gradient(180deg, #63acf3, #aad6fa); margin-top: 4px;
+  position: relative;
+  display: grid; grid-template-columns: repeat(12, 104px); grid-template-rows: repeat(6, 104px);
+  background: linear-gradient(180deg, #63acf3, #aad6fa);
   box-shadow: 0 0 0 8px #1e1e1e, 12px 14px 0 rgba(0,0,0,.3);
+}
+.mundo-rejilla.desierto { background: linear-gradient(180deg, #f2b45c, #fbe3a8); }
+.mundo-rejilla.nieve { background: linear-gradient(180deg, #a9c4dc, #e4eef6); }
+.mundo-rejilla.noche {
+  background:
+    radial-gradient(3px 3px at 12% 18%, #fff 60%, transparent), radial-gradient(2px 2px at 35% 8%, #fff 60%, transparent),
+    radial-gradient(3px 3px at 58% 22%, #fff 60%, transparent), radial-gradient(2px 2px at 76% 12%, #fff 60%, transparent),
+    radial-gradient(3px 3px at 90% 30%, #fff 60%, transparent), radial-gradient(2px 2px at 22% 40%, #fff 60%, transparent),
+    linear-gradient(180deg, #0b1a3a, #2a3d74);
 }
 .celda { position: relative; padding: 0; background: transparent; box-shadow: inset 0 0 0 1px rgba(255,255,255,.35); }
 .celda.llena { background-size: 100% 100%; box-shadow: none; }
+.celda.cosa { background-size: 80% 80%; background-position: center; background-repeat: no-repeat; box-shadow: none; }
 .celda.foco.enfocado { transform: none; z-index: 3; box-shadow: 0 0 0 6px #fff, 0 0 0 11px #1e1e1e; }
-.celda.enfocado:not(.llena)::after {
+.celda.enfocado:not(.llena):not(.cosa)::after {
   content: ""; position: absolute; left: 0; top: 0; right: 0; bottom: 0;
-  background: var(--fantasma) center / 100% 100%; opacity: .45;
+  background: var(--fantasma) center / 80% 80% no-repeat; opacity: .45;
 }
 .mundo-rejilla.agotado .celda::after { display: none; }
 .celda.golpe { animation: tiembla .3s; }
-.mundo-inventario { display: flex; margin-top: 34px; padding: 12px; background: rgba(30,30,30,.55); box-shadow: 0 0 0 5px #1e1e1e; }
+.mundo-panel { width: 450px; margin-left: 36px; }
+.mundo-mapa { display: block; width: 432px; height: 168px; image-rendering: pixelated; box-shadow: 0 0 0 6px #1e1e1e; }
+.mundo-herramientas { display: flex; flex-wrap: wrap; margin-top: 18px; }
+.herramienta {
+  width: 213px; height: 74px; margin: 0 12px 12px 0; padding: 0 12px; border-radius: 6px; background: #fff;
+  display: flex; align-items: center; justify-content: center; font-size: 30px; font-weight: 700; line-height: 1.05;
+  box-shadow: inset -5px -5px 0 rgba(0,0,0,.2), inset 5px 5px 0 rgba(255,255,255,.6), 0 0 0 4px #1e1e1e;
+}
+.herramienta:nth-child(2n) { margin-right: 0; }
+.herramienta .ico { width: 46px; height: 46px; margin-right: 10px; vertical-align: middle; }
+.herramienta.flecha { width: 99px; font-size: 40px; margin-right: 12px; }
+.herramienta.flecha:nth-child(n) { margin-right: 12px; }
+.herramienta.flecha:last-child { margin-right: 0; }
+.herramienta.elegida { background: #fff59d; }
+.herramienta.peligro, .boton-chico.peligro, .tarjeta-mundo.peligro { background: #ffcdd2; }
+.mundo-pestanas { display: flex; margin-top: 26px; }
+.mundo-pestanas > * + * { margin-left: 12px; }
+.pestana {
+  display: flex; align-items: center; height: 62px; padding: 0 20px; border-radius: 6px; background: rgba(255,255,255,.75);
+  font-size: 30px; font-weight: 700; box-shadow: 0 0 0 4px #1e1e1e;
+}
+.pestana img { width: 40px; height: 40px; margin-right: 10px; }
+.pestana.elegida { background: #fff59d; }
+.mundo-inventario { display: flex; margin-top: 16px; padding: 10px; background: rgba(30,30,30,.55); box-shadow: 0 0 0 5px #1e1e1e; }
 .mundo-inventario > * + * { margin-left: 10px; }
 .ranura {
-  position: relative; width: 104px; height: 104px; padding: 10px; background: #8b8b8b;
+  position: relative; width: 98px; height: 98px; padding: 9px; background: #8b8b8b;
   box-shadow: inset -6px -6px 0 rgba(0,0,0,.3), inset 6px 6px 0 rgba(255,255,255,.35);
 }
 .ranura img { width: 100%; height: 100%; display: block; }
-.ranura b { position: absolute; right: 6px; bottom: 2px; font-size: 34px; color: #fff; text-shadow: 3px 3px 0 #1e1e1e; font-family: "Pixelify Sans", "Andika", sans-serif; }
+.ranura b { position: absolute; right: 6px; bottom: 2px; font-size: 32px; color: #fff; text-shadow: 3px 3px 0 #1e1e1e; font-family: "Pixelify Sans", "Andika", sans-serif; }
 .ranura.vacia img { opacity: .3; }
 .ranura.elegida { background: #f5f5f5; box-shadow: inset -6px -6px 0 rgba(0,0,0,.2), 0 0 0 6px #ffd600; }
 .ranura.foco.enfocado { transform: scale(1.12); box-shadow: 0 0 0 6px #fff, 0 0 0 11px #1e1e1e; }
-.migas { position: absolute; width: 124px; height: 124px; pointer-events: none; z-index: 4; }
-.migas i { position: absolute; left: 47px; top: 47px; width: 30px; height: 30px; background-size: 400% 400%; transition: transform .45s ease-out, opacity .45s; }
+.migas { position: absolute; width: 104px; height: 104px; pointer-events: none; z-index: 4; }
+.migas i { position: absolute; left: 37px; top: 37px; width: 30px; height: 30px; background-size: 400% 400%; transition: transform .45s ease-out, opacity .45s; }
+/* Mis mundos */
+.mundos-lista { display: flex; flex-wrap: wrap; justify-content: center; width: 1700px; margin-top: 10px; }
+.tarjeta-mundo {
+  display: flex; flex-direction: column; align-items: center; margin: 14px; padding: 14px; border-radius: 8px; background: #fff;
+  font-size: 34px; box-shadow: 0 0 0 5px #1e1e1e, 8px 10px 0 rgba(0,0,0,.25);
+}
+.tarjeta-mundo canvas { width: 432px; height: 168px; image-rendering: pixelated; margin-bottom: 8px; box-shadow: 0 0 0 3px #1e1e1e; }
+.tarjeta-mundo.actual { background: #fff59d; }
